@@ -87,6 +87,7 @@ def test_git_diff_pages_reconstruct_real_diff(tmp_path):
         if result.error_code == "SANDBOX_UNAVAILABLE":
             pytest.skip("Git diff sandbox unavailable in this environment")
         assert not result.is_error
+        assert "\n\n[diff chars " in result.content, f"expected={len(expected)} actual={len(result.content)} prefix={result.content[:150]!r}"
         page, footer = result.content.rsplit("\n\n[diff chars ", 1)
         pages.append(page)
         match = re.search(r"next_offset=(\d+)", footer)

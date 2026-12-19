@@ -151,7 +151,7 @@ def test_idle_terminal_services_pending_approval(monkeypatch):
     from src.security import approvals
     calls=[];ready=iter([False,True])
     monkeypatch.setattr(terminal.sys,"platform","win32")
-    monkeypatch.setattr("msvcrt.kbhit",lambda:next(ready))
+    monkeypatch.setitem(terminal.sys.modules,"msvcrt",SimpleNamespace(kbhit=lambda:next(ready)))
     monkeypatch.setattr(terminal.sys.stdin,"isatty",lambda:True)
     monkeypatch.setattr(approvals,"service_approvals",lambda:calls.append(True))
     monkeypatch.setattr("builtins.input",lambda:"hello")

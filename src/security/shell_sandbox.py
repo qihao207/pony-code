@@ -76,7 +76,7 @@ def prepare_shell_execution(command, workspace, timeout_s=600, *, read_only=Fals
         if executable.is_relative_to(workspace):
             scratch.cleanup();raise SandboxUnavailable("Trusted Python runtime must be outside workspace")
         return ShellExecution([str(executable),"-I",str(worker),str(workspace),scratch.name,command,str(min(timeout_s,600)),"read-only" if read_only else "read-write"],shell_environment(),scratch)
-    if os.name!="nt":
+    if sys.platform!="win32":
         scratch.cleanup();raise SandboxUnavailable("No supported shell sandbox for this platform")
     docker=os.getenv("PONY_DOCKER_BIN") or shutil.which("docker")
     if docker and not Path(docker).is_file() and not shutil.which(docker):
