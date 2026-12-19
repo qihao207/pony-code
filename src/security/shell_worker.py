@@ -96,7 +96,7 @@ def main():
         os.chdir(workspace)
         os.environ.clear()
         os.environ.update(PATH="/usr/local/bin:/usr/bin:/bin",HOME=scratch,TMPDIR=scratch,
-                          LANG="C.UTF-8",LC_ALL="C.UTF-8",PYTHONUTF8="1",PYTHONIOENCODING="utf-8",GIT_OPTIONAL_LOCKS="0")
+                          LANG="C.UTF-8",LC_ALL="C.UTF-8",PYTHONUTF8="1",PYTHONIOENCODING="utf-8",GIT_OPTIONAL_LOCKS="0",GIT_CONFIG_NOSYSTEM="1")
         proc=subprocess.Popen(["/bin/sh","-c",command])
         try:
             deadline=time.monotonic()+timeout

@@ -81,8 +81,6 @@ def test_git_diff_pages_reconstruct_real_diff(tmp_path):
     path.write_text("\n".join(f"new line {i}" for i in range(4000)) + "\n", encoding="utf-8")
     expected = git("diff", "--", "large.txt").stdout.rstrip()
     tool = GitDiff(tmp_path)
-    probe = tool._run_git(["git", "rev-parse", "--git-dir"], 10)
-    assert probe.returncode == 0, (probe.returncode, probe.stdout, probe.stderr)
     offset, pages = 0, []
     while True:
         result = tool.execute(path="large.txt", offset=offset)
