@@ -22,7 +22,7 @@ __pycache__/
 .pony-output/
 
 # Workspace (user project files)
-workspace/
+/workspace/
 
 # OS
 .DS_Store
