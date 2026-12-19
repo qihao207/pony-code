@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  pony:
+    build: .
+    image: pony-code:latest
+    container_name: pony-code
+    stdin_open: true    # -i 交互
+    tty: true           # -t TTY
+    environment:
+      # 下面这两个选一个填
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL:-}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - DEEPSEEK_BASE_URL=${DEEPSEEK_BASE_URL:-}
+      # 可选：覆盖默认配置
+      - PONY_PROVIDER=${PONY_PROVIDER:-deepseek}
+      - PONY_MODEL=${PONY_MODEL:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-}
+      - PONY_API_RATE_LIMIT=${PONY_API_RATE_LIMIT:-off}
+    volumes:
+      # 工作目录：把你想让 pony 操作的代码放这里
+      - .:/home/coder/workspace
+      # 持久记忆：跨容器保留
+      - pony-memory:/home/coder/.config/pony-code/memory
+      # 会话记录：跨容器保留
+      - pony-sessions:/home/coder/.config/pony-code/sessions
+    command: ${EXTRA_ARGS:-}
+
+volumes:
+  pony-memory:
+  pony-sessions:

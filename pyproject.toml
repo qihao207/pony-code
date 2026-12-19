@@ -1,0 +1,25 @@
+[project]
+name = "pony-code"
+version = "0.2.0"
+description = "Lightweight Python terminal coding agent with Landlock sandbox, hybrid intent planning, and incremental ledger compaction."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = ["anthropic>=0.60", "openai>=1.0", "httpx>=0.27", "colorama>=0.4", "python-dotenv>=1.0", "jsonschema>=4.18"]
+
+[project.scripts]
+pony = "src.entry:main"
+pony-code = "src.entry:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["src", "src.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

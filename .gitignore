@@ -1,0 +1,66 @@
+# IDE
+.idea/
+.vscode/
+
+# Claude Code
+.claude/
+
+# Bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Package metadata
+*.egg-info/
+
+# Virtual environment
+.venv/
+
+# Session logs — keep directory, ignore data
+.sessions/*
+!.sessions/.gitkeep
+.pony-output/
+
+# Workspace (user project files)
+workspace/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Screenshots / assets
+
+# Local scripts
+pony.bat
+pony.ps1
+start-local-llm.cmd
+start-local-llm.ps1
+start-pony.cmd
+start-pony.ps1
+start-pony-wsl.cmd
+
+# GUIDE (Chinese)
+GUIDE.md
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+.pony-code.toml
+# Runtime data and generated evaluations
+benchmark_runs/
+.usage-review-*/
+.pony-code/
+.pony/
+.pytest_cache/
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+# Distribution artifacts
+dist/
+build/
+# Local diagnostic probes
+probe_api.py
+probe_cost.py
+check_rg.ps1
